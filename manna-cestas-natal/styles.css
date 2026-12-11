@@ -23,3 +23,5 @@
 @media(max-width:680px){.product-grid{grid-template-columns:1fr;gap:28px}.product-placeholder{min-height:330px}}
 
 .empty-state{grid-column:1/-1;padding:28px 18px;background:var(--cream);color:var(--muted);font-size:12px;text-align:center}
+
+.contact-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.button-secondary{border:1px solid var(--pine);color:var(--pine);background:transparent}.button-secondary:hover{background:rgba(45,18,25,.06)}
