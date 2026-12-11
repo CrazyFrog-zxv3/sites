@@ -1,11 +1,11 @@
-# Inteligência comercial | Manna Cestas
+# Inteligência comercial | Mannass Cestas
 **Data da pesquisa:** 11/12/2026  
-**Projeto:** Manna Cestas | Christmas Commerce 2026  
+**Projeto:** Mannass Cestas | Christmas Commerce 2026  
 **Classificação:** DOCUMENTED / INFERENCE / UNKNOWN
 
 ## 1. Identidade conhecida
 
-- Nome de marca informado: Manna Cestas.
+- Nome de marca informado: Mannass Cestas.
 - Instagram informado pelo responsável: [@mannas_cestas](https://www.instagram.com/mannas_cestas/).
 - Região de atuação mencionada anteriormente: São José dos Campos, SP.
 - Atividade descrita: venda de cestas para presentear.
@@ -19,16 +19,16 @@ Segmentos plausíveis para uma loja de cestas presenteáveis:
 - Pessoas que vivem fora da cidade e desejam enviar um presente a alguém em São José dos Campos.
 - Pequenas empresas que procuram lembranças para equipes, clientes ou parceiros.
 
-Ocasiões possíveis, ainda não confirmadas no portfólio da Manna: Natal, aniversário, agradecimento, café da manhã, datas comemorativas e presentes personalizados. Não comunicar como serviço oferecido até a proprietária confirmar.
+Ocasiões possíveis, ainda não confirmadas no portfólio da Mannas: Natal, aniversário, agradecimento, café da manhã, datas comemorativas e presentes personalizados. Não comunicar como serviço oferecido até a proprietária confirmar.
 
 ## 3. Sinais de mercado local
 
 A busca pública encontrou operações locais que apresentam cestas de café da manhã, presentes personalizados, boxes e opções sazonais. Exemplos:
 - Oferta Presente divulga cestas de Natal e possibilidade de montagem conforme necessidade, além de catálogo de cestas de café da manhã. Fonte: https://ofertapresente.com.br/natal/ e https://ofertapresente.com.br/
-- Sanja Presentes aparece em listagens locais como negócio de cestas e presentes de luxo. Referência de mercado, não relação comercial com a Manna.
+- Sanja Presentes aparece em listagens locais como negócio de cestas e presentes de luxo. Referência de mercado, não relação comercial com a Mannas.
 - Diretórios locais listam várias lojas e ateliês de cestas em São José dos Campos. A cobertura e a atualidade dos dados desses diretórios variam.
 
-Essas referências sugerem competição por apresentação visual, personalização, conveniência e atendimento rápido. Não usar preços de concorrentes como preço recomendado para a Manna sem conhecer custos e margem.
+Essas referências sugerem competição por apresentação visual, personalização, conveniência e atendimento rápido. Não usar preços de concorrentes como preço recomendado para a Mannas sem conhecer custos e margem.
 
 ## 4. Oportunidade para Natal 2026
 
@@ -42,13 +42,13 @@ Recomendação estratégica (PROPOSAL):
 
 ## 5. Jornada de compra proposta
 
-Descoberta (Instagram / link compartilhado) → página inicial com campanha → filtro/catálogo → detalhes do produto → conversa com a Manna → confirmação de preço, disponibilidade, pagamento e entrega → fechamento fora do site.
+Descoberta (Instagram / link compartilhado) → página inicial com campanha → catálogo visual simples → detalhes do produto → conversa com a Mannas → confirmação de preço, disponibilidade, pagamento e entrega → fechamento fora do site.
 
 MVP recomendado: vitrine e geração de contato. Checkout, pagamentos online, contas de cliente, painel administrativo e banco de dados ficam fora do escopo inicial.
 
 ## 6. Diferenciais: o que investigar
 
-Não há evidência suficiente para afirmar diferenciais atuais da Manna. Investigar com a proprietária:
+Não há evidência suficiente para afirmar diferenciais atuais da Mannas. Investigar com a proprietária:
 - Montagem artesanal ou personalização.
 - Opções de cartão e mensagem.
 - Qualidade/origem dos itens.
@@ -61,11 +61,11 @@ Não há evidência suficiente para afirmar diferenciais atuais da Manna. Invest
 
 | Dado | Estado |
 |---|---|
-| Catálogo real e fotos próprias | UNKNOWN |
+| Catálogo real e fotos próprias | Seis espaços reservados implementados; fotos reais ainda não inseridas |
 | Nome, descrição e composição de cada cesta | UNKNOWN |
 | Preços e margem mínima | UNKNOWN |
 | Estoque/limite de encomendas | UNKNOWN |
-| Número comercial de WhatsApp | UNKNOWN |
+| Contato WhatsApp | Link configurado no botão flutuante do HTML; destino precisa ser confirmado/testado pela proprietária |
 | Bairros/cidades atendidos | UNKNOWN |
 | Taxas e prazos de entrega | UNKNOWN |
 | Retirada e endereço comercial | UNKNOWN |
@@ -81,7 +81,7 @@ Não há evidência suficiente para afirmar diferenciais atuais da Manna. Invest
 - Oferta Presente, catálogo institucional: https://ofertapresente.com.br/
 - Pesquisa de diretórios e negócios locais em São José dos Campos, usada apenas para mapear a existência de concorrentes e categorias.
 
-**Limite:** resultados de busca e diretórios podem estar desatualizados. Dados de concorrentes não devem ser apresentados como informações da Manna. Nenhum preço ou produto de terceiros foi copiado para o catálogo da marca.
+**Limite:** resultados de busca e diretórios podem estar desatualizados. Dados de concorrentes não devem ser apresentados como informações da Mannas. Nenhum preço ou produto de terceiros foi copiado para o catálogo da marca.
 
 ## 9. Referência criativa encontrada na biblioteca
 Foi localizada uma peça anterior intitulada **“Storyboard Cinematográfico de Cestas Afetivas.png”**, com uma cesta de café da manhã, cartão manuscrito, laço vinho, iluminação quente e direção vinho/creme/dourado. Isso é evidência de uma referência criativa já produzida para cestas afetivas, mas não comprova que todos os produtos, personalizações ou diferenciais descritos nela estejam atualmente disponíveis na operação. A direção visual foi aproveitada; as promessas comerciais permanecem pendentes de confirmação.
