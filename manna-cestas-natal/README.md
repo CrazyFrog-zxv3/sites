@@ -75,3 +75,12 @@ A pesquisa inicial de mercado e as lacunas conhecidas estão em `docs/inteligenc
 ## Validação
 
 A implementação foi revisada estaticamente. Testes em navegador real, acessibilidade automatizada, performance e validação mobile ainda precisam ser executados antes da publicação.
+## Adicionar fotos em “Pequenos grandes momentos”
+
+1. Abra a pasta `manna-cestas-natal/assets/cestas/` no GitHub. Se ela ainda não existir, crie-a.
+2. Envie as fotos das cestas em JPG, PNG ou WebP. Use nomes simples, por exemplo `cesta-01.jpg`, `cesta-02.jpg`.
+3. Abra `products.js` e, no espaço correspondente, preencha `name`, `label` e `description`.
+4. Em `image`, coloque o caminho relativo, por exemplo `./assets/cestas/cesta-01.jpg`.
+5. Troque `placeholder: true` por `placeholder: false` ou remova essa propriedade. Salve a alteração.
+
+Os seis espaços já aparecem no catálogo como áreas reservadas, sem fotos de banco de imagens e sem produtos inventados. Para adicionar mais cestas, copie um objeto do array `window.MANNA_PRODUCTS` e ajuste o número e os dados.
