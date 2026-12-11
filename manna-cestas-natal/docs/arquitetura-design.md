@@ -23,13 +23,14 @@ Entrada → campanha → inspiração/categoria → consulta → confirmação h
 ## Design system
 
 ### Cores
-- Pine: #17382D (marca, títulos e ações).
-- Pine Deep: #102A22 (rodapé e áreas institucionais).
-- Cream: #F7F3E9 (fundos quentes).
-- Paper: #FFFDF8 (superfície).
-- Red: #A94337 (ênfase sazonal).
-- Gold: #C8A66A (detalhes e divisores).
-- Ink: #202C25; muted: #72766D.
+- Burgundy: #4B2028 (marca, títulos e ações).
+- Burgundy Deep: #2D1219 (rodapé e áreas institucionais).
+- Wine Soft: #70434A (estados secundários).
+- Cream: #F8F0E7 (fundos quentes).
+- Paper: #FFFAF5 (superfície).
+- Terracotta: #A64C40 (ênfase sazonal).
+- Gold: #C9A66D (detalhes e divisores).
+- Ink: #302522; muted: #72766D.
 
 ### Tipografia
 - Playfair Display: títulos editoriais.
@@ -72,3 +73,6 @@ Entrada → campanha → inspiração/categoria → consulta → confirmação h
 - Testar 360px, 390px, 768px e desktop amplo.
 - Confirmar carregamento das imagens externas e comportamento sem JavaScript.
 - Considerar substituir imagens externas por fotografias próprias autorizadas antes de campanha pública.
+
+## Referência visual pré-existente
+Foi localizada na biblioteca do usuário a peça **“Storyboard Cinematográfico de Cestas Afetivas.png”** (criada em 14/10/2026), com fotografia de cesta de café da manhã, laço vinho, cartão manuscrito, iluminação quente e combinação vinho/creme/dourado. Ela sugere uma direção visual mais coerente com a marca do que o verde natalino genérico. O storyboard também apresenta ideias de mensagem personalizada e variedade de cestas; esses elementos são tratados como propostas criativas, não como confirmação de serviços ou produtos reais. A paleta da implementação foi ajustada para vinho, creme e dourado, mantendo a campanha sazonal sem copiar a composição gráfica do storyboard.
