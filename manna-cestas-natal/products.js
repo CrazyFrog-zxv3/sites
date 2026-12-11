@@ -1,34 +1,14 @@
 /*
- * Catálogo demonstrativo.
- * Substitua os exemplos por produtos reais após confirmação da proprietária.
- * Não publique preços, composições ou disponibilidade sem validação.
+ * Pequenos grandes momentos: catálogo editável da Mannas.
+ * Para adicionar uma foto: envie o arquivo para assets/cestas/ no GitHub
+ * e informe o caminho em image. Depois edite name, label e description.
+ * Não cadastre preços ou disponibilidade sem confirmação da proprietária.
  */
 window.MANNA_PRODUCTS = [
-  {
-    id: "inspiracao-natal",
-    name: "Um Natal especial",
-    category: "natal",
-    label: "Inspiração de Natal",
-    description: "Uma ideia visual de presente para celebrar o fim de ano. Composição e itens ainda não confirmados.",
-    image: "https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=80",
-    demo: true
-  },
-  {
-    id: "inspiracao-cafe",
-    name: "Manhã com carinho",
-    category: "cafe",
-    label: "Café & carinho",
-    description: "Referência visual de uma cesta para começar o dia com afeto. Não representa um produto confirmado.",
-    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
-    demo: true
-  },
-  {
-    id: "inspiracao-personalizada",
-    name: "Feito para alguém",
-    category: "personalizada",
-    label: "Personalizável",
-    description: "Referência visual para presentes personalizados. Consulte a Manna para saber o que pode ser preparado.",
-    image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80",
-    demo: true
-  }
+  { id: "cesta-01", name: "Sua cesta aqui", label: "Foto 01", description: "Adicione uma descrição para esta cesta.", image: "", placeholder: true },
+  { id: "cesta-02", name: "Sua cesta aqui", label: "Foto 02", description: "Adicione uma descrição para esta cesta.", image: "", placeholder: true },
+  { id: "cesta-03", name: "Sua cesta aqui", label: "Foto 03", description: "Adicione uma descrição para esta cesta.", image: "", placeholder: true },
+  { id: "cesta-04", name: "Sua cesta aqui", label: "Foto 04", description: "Adicione uma descrição para esta cesta.", image: "", placeholder: true },
+  { id: "cesta-05", name: "Sua cesta aqui", label: "Foto 05", description: "Adicione uma descrição para esta cesta.", image: "", placeholder: true },
+  { id: "cesta-06", name: "Sua cesta aqui", label: "Foto 06", description: "Adicione uma descrição para esta cesta.", image: "", placeholder: true }
 ];
