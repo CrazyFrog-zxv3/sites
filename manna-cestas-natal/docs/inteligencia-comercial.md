@@ -1,0 +1,84 @@
+# Inteligência comercial | Manna Cestas
+**Data da pesquisa:** 11/12/2026  
+**Projeto:** Manna Cestas | Christmas Commerce 2026  
+**Classificação:** DOCUMENTED / INFERENCE / UNKNOWN
+
+## 1. Identidade conhecida
+
+- Nome de marca informado: Manna Cestas.
+- Instagram informado pelo responsável: [@mannas_cestas](https://www.instagram.com/mannas_cestas/).
+- Região de atuação mencionada anteriormente: São José dos Campos, SP.
+- Atividade descrita: venda de cestas para presentear.
+- Não foi possível validar nesta pesquisa o conteúdo atual do perfil do Instagram nem recuperar um catálogo público oficial da marca.
+
+## 2. Público e ocasiões: hipóteses a validar
+
+Segmentos plausíveis para uma loja de cestas presenteáveis:
+- Pessoas que desejam presentear familiares, amigos e parceiros.
+- Compradores de última hora que precisam consultar disponibilidade e entrega.
+- Pessoas que vivem fora da cidade e desejam enviar um presente a alguém em São José dos Campos.
+- Pequenas empresas que procuram lembranças para equipes, clientes ou parceiros.
+
+Ocasiões possíveis, ainda não confirmadas no portfólio da Manna: Natal, aniversário, agradecimento, café da manhã, datas comemorativas e presentes personalizados. Não comunicar como serviço oferecido até a proprietária confirmar.
+
+## 3. Sinais de mercado local
+
+A busca pública encontrou operações locais que apresentam cestas de café da manhã, presentes personalizados, boxes e opções sazonais. Exemplos:
+- Oferta Presente divulga cestas de Natal e possibilidade de montagem conforme necessidade, além de catálogo de cestas de café da manhã. Fonte: https://ofertapresente.com.br/natal/ e https://ofertapresente.com.br/
+- Sanja Presentes aparece em listagens locais como negócio de cestas e presentes de luxo. Referência de mercado, não relação comercial com a Manna.
+- Diretórios locais listam várias lojas e ateliês de cestas em São José dos Campos. A cobertura e a atualidade dos dados desses diretórios variam.
+
+Essas referências sugerem competição por apresentação visual, personalização, conveniência e atendimento rápido. Não usar preços de concorrentes como preço recomendado para a Manna sem conhecer custos e margem.
+
+## 4. Oportunidade para Natal 2026
+
+Recomendação estratégica (PROPOSAL):
+1. Dar destaque sazonal à coleção de Natal na primeira dobra do site.
+2. Reduzir atrito: catálogo visual, informações essenciais e contato com mensagem pré-preenchida quando WhatsApp for confirmado.
+3. Permitir consulta de disponibilidade antes de prometer prazo.
+4. Exibir claramente composição, preço, tamanho, personalização, antecedência e taxa de entrega por produto, depois de validados.
+5. Preparar uma seção de encomendas corporativas apenas se a proprietária confirmar que atende esse tipo de pedido.
+6. Incentivar o compartilhamento do catálogo pelo Instagram e WhatsApp.
+
+## 5. Jornada de compra proposta
+
+Descoberta (Instagram / link compartilhado) → página inicial com campanha → filtro/catálogo → detalhes do produto → conversa com a Manna → confirmação de preço, disponibilidade, pagamento e entrega → fechamento fora do site.
+
+MVP recomendado: vitrine e geração de contato. Checkout, pagamentos online, contas de cliente, painel administrativo e banco de dados ficam fora do escopo inicial.
+
+## 6. Diferenciais: o que investigar
+
+Não há evidência suficiente para afirmar diferenciais atuais da Manna. Investigar com a proprietária:
+- Montagem artesanal ou personalização.
+- Opções de cartão e mensagem.
+- Qualidade/origem dos itens.
+- Embalagens e apresentação.
+- Flexibilidade de orçamento.
+- Entrega própria, retirada ou transportadora.
+- Atendimento para pedidos de empresas.
+
+## 7. Dados pendentes da proprietária
+
+| Dado | Estado |
+|---|---|
+| Catálogo real e fotos próprias | UNKNOWN |
+| Nome, descrição e composição de cada cesta | UNKNOWN |
+| Preços e margem mínima | UNKNOWN |
+| Estoque/limite de encomendas | UNKNOWN |
+| Número comercial de WhatsApp | UNKNOWN |
+| Bairros/cidades atendidos | UNKNOWN |
+| Taxas e prazos de entrega | UNKNOWN |
+| Retirada e endereço comercial | UNKNOWN |
+| Formas de pagamento | UNKNOWN |
+| Horário de atendimento | UNKNOWN |
+| Regras de personalização/cartão | UNKNOWN |
+| Logo oficial e identidade atual | UNKNOWN |
+| Depoimentos com autorização de publicação | UNKNOWN |
+
+## 8. Fontes consultadas
+
+- Oferta Presente, página de Natal: https://ofertapresente.com.br/natal/
+- Oferta Presente, catálogo institucional: https://ofertapresente.com.br/
+- Pesquisa de diretórios e negócios locais em São José dos Campos, usada apenas para mapear a existência de concorrentes e categorias.
+
+**Limite:** resultados de busca e diretórios podem estar desatualizados. Dados de concorrentes não devem ser apresentados como informações da Manna. Nenhum preço ou produto de terceiros foi copiado para o catálogo da marca.
