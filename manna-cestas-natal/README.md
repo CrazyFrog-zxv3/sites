@@ -1,86 +1,59 @@
-# Manna Cestas | Natal 2026
+# Mannas Cestas | Natal 2026
 
-Vitrine digital estática, mobile-first, com catálogo demonstrativo e contato pelo Instagram. Projeto isolado em `manna-cestas-natal/` dentro do repositório `sites`.
+Vitrine digital estática, responsiva e mobile-first da Mannas Cestas. O projeto fica isolado em `manna-cestas-natal/` dentro do repositório `sites`.
 
-## Estado atual
+## Estado implementado
 
-- Interface responsiva: implementada em HTML/CSS/JavaScript.
-- Catálogo: três inspirações demonstrativas, não são ofertas reais.
-- Preços e composições: não publicados porque ainda não foram confirmados.
-- Instagram: link configurado para @mannas_cestas, informado pelo responsável.
-- WhatsApp: integração preparada, mas número ainda não fornecido.
-- Entrega, retirada, horários, pagamento e áreas atendidas: aguardam confirmação.
-- Publicação em produção: não realizada.
+- Página institucional com campanha de Natal, apresentação da marca, instruções de pedido e contato.
+- Seção **Pequenos grandes momentos** com seis espaços editáveis para fotos reais.
+- Catálogo sem filtros, preços, estoque ou composições inventadas.
+- Dados dos seis cards separados em `products.js`.
+- Identidade, Instagram e configurações complementares em `config.js`.
+- Menu mobile com estado acessível e fechamento após navegação.
+- Layout responsivo para celular, tablet e desktop.
+- Nenhum checkout, login, banco de dados ou coleta de dados pessoais.
+- Site ainda não publicado em produção.
+
+## Como adicionar as fotos reais
+
+1. Abra `manna-cestas-natal/assets/cestas/` no GitHub.
+2. Envie a foto em JPG, PNG ou WebP. Sugestão de nomes: `cesta-01.jpg`, `cesta-02.jpg` etc.
+3. Abra `products.js` e localize o objeto com o mesmo número.
+4. Preencha `name`, `label` e `description` com informações confirmadas pela proprietária.
+5. Em `image`, informe o caminho relativo, por exemplo: `./assets/cestas/cesta-01.jpg`.
+6. Salve em um commit. A foto passa a aparecer no card correspondente.
+
+Para adicionar mais cards, copie um objeto do array `window.MANNA_PRODUCTS`, atribua um novo `id` e atualize o nome do arquivo e o número da foto.
+
+## Contatos e dados comerciais
+
+- Instagram: `@mannas_cestas`.
+- O contato exibido no botão flutuante do site foi mantido conforme a edição existente do responsável.
+- Não publique preços, composição, disponibilidade, entrega, retirada, pagamento ou horários sem confirmação da proprietária.
+- O link de consulta de cada cesta usa a configuração de contato definida no código. Revise os canais antes de qualquer campanha pública.
 
 ## Como editar
 
-1. Abra a pasta `manna-cestas-natal` no GitHub.
-2. Edite `products.js` para adicionar, alterar ou remover produtos.
-3. Edite `config.js` para atualizar Instagram, WhatsApp e informações da marca.
-4. Edite `index.html` para textos e estrutura.
-5. Edite `styles.css` para cores, tipografia e aparência.
-6. Salve as alterações em um commit. O histórico do GitHub permite acompanhar e reverter versões.
+- `index.html`: estrutura, textos e links institucionais.
+- `styles.css`: cores, tipografia, layout e responsividade.
+- `app.js`: menu e renderização dos cards.
+- `config.js`: identidade e configurações gerais.
+- `products.js`: nomes, descrições, rótulos e caminhos das fotos.
+- `assets/cestas/`: fotografias próprias autorizadas.
+- `docs/`: decisões de arquitetura, inteligência comercial e validação.
 
-### Adicionar um produto
-
-Inclua um objeto em `window.MANNA_PRODUCTS` em `products.js`:
-
-```js
-{
-  id: "cesta-nova",
-  name: "Nome confirmado do produto",
-  category: "natal", // natal | cafe | personalizada
-  label: "Categoria",
-  description: "Descrição confirmada pela proprietária.",
-  image: "./assets/nome-da-foto.jpg",
-  demo: false
-}
-```
-
-Use fotografias próprias ou imagens licenciadas para uso comercial. Confirme autorização antes de publicar fotos de clientes ou pessoas.
-
-### Ativar WhatsApp
-
-Em `config.js`, informe o número comercial em formato internacional, somente números, incluindo 55 + DDD + telefone. Exemplo fictício de formato: `5512999999999`. Não use o exemplo como contato real.
-
-Se o número ficar vazio, os links de consulta direcionam para o Instagram.
+O repositório pai é público. Todo arquivo colocado nesta pasta também ficará público. Não inclua tokens, senhas, dados bancários, endereços residenciais ou informações privadas.
 
 ## Executar localmente
 
-Abra `index.html` no navegador. Para uma experiência mais fiel, sirva a pasta com um servidor estático local, por exemplo:
+Na raiz do repositório:
 
 ```bash
 python -m http.server 8000
 ```
 
-Acesse `http://localhost:8000/manna-cestas-natal/` quando o servidor for iniciado na raiz do repositório.
+Acesse `http://localhost:8000/manna-cestas-natal/`.
 
-## Estrutura
+## Critério para publicação
 
-- `index.html`: estrutura e conteúdo.
-- `styles.css`: design system e responsividade.
-- `app.js`: filtros, menu mobile e renderização do catálogo.
-- `config.js`: identidade e contatos editáveis.
-- `products.js`: catálogo separado da interface.
-- `docs/`: inteligência comercial, arquitetura e plano de validação.
-
-## Privacidade e segurança
-
-Não inserir tokens, senhas, dados bancários, endereços residenciais ou informações privadas. O repositório pai é público; tudo nesta pasta também será público.
-
-## Fontes e limites
-
-A pesquisa inicial de mercado e as lacunas conhecidas estão em `docs/inteligencia-comercial.md`. Informações de concorrentes são referências públicas e não comprovam dados da Manna Cestas.
-
-## Validação
-
-A implementação foi revisada estaticamente. Testes em navegador real, acessibilidade automatizada, performance e validação mobile ainda precisam ser executados antes da publicação.
-## Adicionar fotos em “Pequenos grandes momentos”
-
-1. Abra a pasta `manna-cestas-natal/assets/cestas/` no GitHub. Se ela ainda não existir, crie-a.
-2. Envie as fotos das cestas em JPG, PNG ou WebP. Use nomes simples, por exemplo `cesta-01.jpg`, `cesta-02.jpg`.
-3. Abra `products.js` e, no espaço correspondente, preencha `name`, `label` e `description`.
-4. Em `image`, coloque o caminho relativo, por exemplo `./assets/cestas/cesta-01.jpg`.
-5. Troque `placeholder: true` por `placeholder: false` ou remova essa propriedade. Salve a alteração.
-
-Os seis espaços já aparecem no catálogo como áreas reservadas, sem fotos de banco de imagens e sem produtos inventados. Para adicionar mais cestas, copie um objeto do array `window.MANNA_PRODUCTS` e ajuste o número e os dados.
+Antes de divulgar o site como canal comercial, confirme os dados e imagens com a proprietária, teste os contatos e a experiência em celular e desktop, revise acessibilidade e desempenho e obtenha autorização explícita para publicar.
