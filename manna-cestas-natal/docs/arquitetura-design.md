@@ -1,78 +1,58 @@
-# Arquitetura, UX e design | Manna Cestas
-**Versão:** 0.1 · **Data:** 11/12/2026
+# Arquitetura, UX e design | Mannas Cestas
+**Versão:** 0.2 · **Data:** 11/12/2026
 
 ## Objetivo
-Criar uma vitrine de presentes mobile-first que ajude visitantes a descobrir inspirações e iniciar uma conversa de encomenda, sem simular checkout ou prometer dados comerciais ainda não confirmados.
+Vitrine digital responsiva para apresentar a Mannas Cestas, mostrar fotografias reais adicionadas pela proprietária e facilitar o início de uma conversa. O site não simula checkout nem promete condições comerciais não confirmadas.
 
 ## Público e contexto
-- Visitante em celular vindo de Instagram, busca ou link compartilhado.
-- Pessoa que precisa entender rapidamente o estilo do presente e consultar disponibilidade.
-- Proprietária que precisa manter produtos, fotos e contatos atualizados sem editar lógica complexa.
+- Visitantes que chegam pelo Instagram ou por um link compartilhado, principalmente em celular.
+- Pessoas que querem conhecer a apresentação da marca e consultar opções de presentes.
+- Responsável pela loja, que atualiza fotos e descrições diretamente no GitHub.
 
 ## Arquitetura da informação
-1. Início / campanha Natal 2026.
-2. Coleção / catálogo com filtros.
-3. Nossa essência / apresentação institucional.
-4. Como pedir / três passos de atendimento.
-5. Contato / Instagram e canais a confirmar.
-6. Rodapé / região e navegação secundária.
+1. Início e campanha sazonal.
+2. **Pequenos grandes momentos:** catálogo simples, sem filtros, com seis espaços iniciais para fotos reais.
+3. Nossa essência.
+4. Como pedir.
+5. Contato.
+6. Rodapé e navegação secundária.
 
 ## Jornada principal
-Entrada → campanha → inspiração/categoria → consulta → confirmação humana → pagamento/entrega fora do site.
+Entrada → apresentação da marca → visualização das cestas → consulta direta → confirmação humana de composição, preço, disponibilidade e entrega.
 
-## Design system
+## Direção visual
+- Vinho: `#4B2028`; vinho profundo: `#2D1219`.
+- Creme: `#F8F0E7`; papel: `#FFFAF5`.
+- Terracota: `#A64C40`; dourado: `#C9A66D`.
+- Playfair Display nos títulos editoriais e DM Sans nos textos funcionais, com fontes de sistema como fallback.
 
-### Cores
-- Burgundy: #4B2028 (marca, títulos e ações).
-- Burgundy Deep: #2D1219 (rodapé e áreas institucionais).
-- Wine Soft: #70434A (estados secundários).
-- Cream: #F8F0E7 (fundos quentes).
-- Paper: #FFFAF5 (superfície).
-- Terracotta: #A64C40 (ênfase sazonal).
-- Gold: #C9A66D (detalhes e divisores).
-- Ink: #302522; muted: #72766D.
-
-### Tipografia
-- Playfair Display: títulos editoriais.
-- DM Sans: corpo, controles e metadados.
-- Fallbacks serif/sans locais.
-
-### Componentes
-- Faixa de campanha.
-- Cabeçalho sticky e menu colapsável no mobile.
-- Hero editorial com CTA.
-- Aviso de catálogo em atualização.
-- Filtros por categoria.
-- Cards de produto com foto, categoria, descrição e link de consulta.
-- Seção de história, passos, CTA sazonal, contato e rodapé.
-- Atalho flutuante de contato.
+## Componentes e comportamento
+- Faixa de campanha, cabeçalho sticky e navegação.
+- Hero editorial com chamadas para a coleção.
+- Aviso explicando que os espaços do catálogo recebem fotos reais manualmente.
+- Cards com foto, rótulo, nome, descrição e consulta quando a foto estiver cadastrada.
+- Menu mobile com `aria-expanded`, rótulo dinâmico e fechamento após selecionar um link.
+- Link para pular diretamente ao conteúdo.
+- Respeito a `prefers-reduced-motion`.
 
 ## Responsividade
-- Mobile: uma coluna, menu recolhível, cards em coluna, botões grandes.
-- Tablet: duas ou três colunas conforme espaço.
-- Desktop: hero em duas colunas, catálogo em três colunas.
-- Respeitar prefers-reduced-motion e permitir navegação por teclado.
+- Celular: navegação recolhível, uma coluna e cards empilhados.
+- Desktop: hero em duas colunas e catálogo em três colunas.
+- Evitar rolagem horizontal e preservar legibilidade em larguras reduzidas.
 
-## Comportamentos e estados
-- Filtros atualizam os cards e aria-pressed.
-- Menu atualiza aria-expanded e fecha ao navegar.
-- Catálogo vazio apresenta mensagem.
-- WhatsApp só é usado quando um número válido for configurado; sem ele, consulta direciona ao Instagram.
-- Produtos demonstrativos são claramente identificados e não mostram preços.
-- Erros de imagem mantêm texto e conteúdo acessíveis.
+## Arquitetura técnica
+- HTML, CSS e JavaScript sem framework ou etapa de build.
+- `config.js` guarda identidade e configurações gerais.
+- `products.js` mantém os dados do catálogo separados da interface.
+- `app.js` renderiza cards e controla o menu.
+- `assets/cestas/` recebe imagens próprias autorizadas.
+- Sem banco de dados, autenticação, checkout ou armazenamento de dados pessoais.
 
-## Decisões técnicas
-- HTML, CSS e JavaScript sem framework/build step: adequado para uma vitrine estática pequena.
-- Catálogo separado em products.js e dados institucionais em config.js.
-- Publicação estática compatível com GitHub Pages ou hospedagem equivalente, após validação e autorização.
-- Sem banco, autenticação, checkout ou armazenamento de dados pessoais no MVP.
+## Limites conhecidos
+- Nomes, descrições, fotos e valores dos produtos dependem de confirmação da proprietária.
+- Não assumir condições de entrega, pagamento, retirada, estoque ou personalização.
+- As imagens decorativas da apresentação não representam produtos à venda.
+- A presença de um link de contato no HTML não comprova que o canal foi testado.
 
-## Acessibilidade e qualidade
-- HTML semântico, link para pular conteúdo, alt text, foco nativo, labels e aria-pressed/expanded.
-- Contraste deve ser auditado com ferramenta automatizada.
-- Testar 360px, 390px, 768px e desktop amplo.
-- Confirmar carregamento das imagens externas e comportamento sem JavaScript.
-- Considerar substituir imagens externas por fotografias próprias autorizadas antes de campanha pública.
-
-## Referência visual pré-existente
-Foi localizada na biblioteca do usuário a peça **“Storyboard Cinematográfico de Cestas Afetivas.png”** (criada em 14/10/2026), com fotografia de cesta de café da manhã, laço vinho, cartão manuscrito, iluminação quente e combinação vinho/creme/dourado. Ela sugere uma direção visual mais coerente com a marca do que o verde natalino genérico. O storyboard também apresenta ideias de mensagem personalizada e variedade de cestas; esses elementos são tratados como propostas criativas, não como confirmação de serviços ou produtos reais. A paleta da implementação foi ajustada para vinho, creme e dourado, mantendo a campanha sazonal sem copiar a composição gráfica do storyboard.
+## Critérios de qualidade
+Validar navegação, teclado, foco, contraste, carregamento das imagens, links externos, responsividade e ausência de erros de JavaScript antes de publicar.
