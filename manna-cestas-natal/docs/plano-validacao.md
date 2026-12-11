@@ -5,16 +5,16 @@
 
 | ID | Critério | Como verificar | Estado |
 |---|---|---|---|
-| UX-01 | Navegação por âncoras | Abrir os links do menu e conferir os destinos | NOT_RUN |
-| UX-02 | Menu mobile acessível | Abrir/fechar e conferir `aria-expanded` e rótulo | NOT_RUN |
-| CAT-01 | Catálogo sem filtros | Confirmar que não existem controles de filtro | STATIC_REVIEW |
-| CAT-02 | Seis espaços editáveis | Conferir os seis cards e caminhos de imagem | STATIC_REVIEW |
+| UX-01 | Navegação por âncoras | Todos os 13 links internos apontam para IDs existentes | PASS |
+| UX-02 | Menu mobile acessível | Abrir/fechar; `aria-expanded` alterna true/false e navegação fecha o menu | PASS |
+| CAT-01 | Catálogo sem filtros | Chromium: zero controles de filtro | PASS |
+| CAT-02 | Seis espaços editáveis | Chromium: seis cards e seis placeholders | PASS |
 | CAT-03 | Sem preço ou produto inventado | Inspecionar textos e dados | STATIC_REVIEW |
-| CAT-04 | Foto inválida/ausente | Testar fallback visual e texto alternativo | NOT_RUN |
+| CAT-04 | Foto inválida/ausente | URL com protocolo inválido bloqueada; arquivo ausente volta ao placeholder | PASS |
 | CTA-01 | Instagram | Abrir e conferir o perfil informado | NOT_RUN |
 | CTA-02 | Contato flutuante | Conferir destino existente sem alterar o número | STATIC_REVIEW |
-| RWD-01 | Celular | Testar 360 px e 390 px | NOT_RUN |
-| RWD-02 | Tablet/desktop | Testar 768 px e 1440 px | NOT_RUN |
+| RWD-01 | Celular | Chromium em 360 px e 390 px, sem overflow horizontal | PASS |
+| RWD-02 | Tablet/desktop | Chromium em 768 px, 1365 px e 1440 px, sem overflow horizontal | PASS |
 | A11Y-01 | Teclado e foco | Percorrer controles por teclado | NOT_RUN |
 | A11Y-02 | Contraste | Executar auditoria WCAG | NOT_RUN |
 | PERF-01 | Carregamento | Inspecionar rede, imagens e layout shift | NOT_RUN |
@@ -29,3 +29,15 @@
 
 ## Liberação
 O código pode ser revisado como uma vitrine estática, mas não deve ser anunciado como catálogo comercial completo enquanto os dados reais e as fotos não forem inseridos e aprovados. Publicação em hospedagem exige autorização explícita do responsável.
+
+## Evidência da validação técnica — 11/12/2026
+
+- Clone limpo do branch principal do GitHub.
+- `node --check`: `app.js`, `config.js` e `products.js` sem erros de sintaxe.
+- `git diff --check`: sem erros de whitespace no clone verificado.
+- Chromium: larguras 360, 390, 768, 1365 e 1440 px; seis cards, seis placeholders, nenhum filtro, nenhum overflow horizontal e nenhum erro JavaScript de página.
+- Menu mobile: abertura e fechamento confirmados, com atualização de `aria-expanded` e fechamento ao navegar.
+- Todos os 13 links internos resolvem para elementos existentes.
+- Teste de robustez: caminho de imagem com protocolo inválido não foi renderizado; imagem local inexistente acionou fallback visual.
+- O destino do Instagram, o destino do botão flutuante de WhatsApp, auditoria WCAG, teclado completo e performance de rede não foram testados nesta rodada.
+- A validação foi feita em Chromium no ambiente de teste; ainda não equivale a teste em aparelho físico nem a publicação em produção.
