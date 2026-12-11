@@ -82,3 +82,6 @@ Não há evidência suficiente para afirmar diferenciais atuais da Manna. Invest
 - Pesquisa de diretórios e negócios locais em São José dos Campos, usada apenas para mapear a existência de concorrentes e categorias.
 
 **Limite:** resultados de busca e diretórios podem estar desatualizados. Dados de concorrentes não devem ser apresentados como informações da Manna. Nenhum preço ou produto de terceiros foi copiado para o catálogo da marca.
+
+## 9. Referência criativa encontrada na biblioteca
+Foi localizada uma peça anterior intitulada **“Storyboard Cinematográfico de Cestas Afetivas.png”**, com uma cesta de café da manhã, cartão manuscrito, laço vinho, iluminação quente e direção vinho/creme/dourado. Isso é evidência de uma referência criativa já produzida para cestas afetivas, mas não comprova que todos os produtos, personalizações ou diferenciais descritos nela estejam atualmente disponíveis na operação. A direção visual foi aproveitada; as promessas comerciais permanecem pendentes de confirmação.
