@@ -9,11 +9,25 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
 
+  function validImagePath(value) {
+    if (typeof value !== "string" || !value.trim()) return "";
+    try {
+      const parsed = new URL(value.trim(), document.baseURI);
+      return ["http:", "https:"].includes(parsed.protocol) ? value.trim() : "";
+    } catch {
+      return "";
+    }
+  }
+
   function contactUrl(product) {
     const message = `Olá! Encontrei a Mannas Cestas pelo site e gostaria de consultar sobre: ${product.name}.`;
     const number = String(config.whatsappNumber || "").replace(/\D/g, "");
     if (number.length >= 12) return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
     return config.instagramUrl || "https://www.instagram.com/";
+  }
+
+  function placeholderMarkup(index, message = "Adicione a foto da cesta") {
+    return `<div class="product-placeholder" role="img" aria-label="Espaço reservado para a foto ${index + 1}"><span class="placeholder-camera" aria-hidden="true">＋</span><strong>${message}</strong><small>assets/cestas/cesta-${String(index + 1).padStart(2, "0")}.jpg</small></div>`;
   }
 
   function renderProducts() {
@@ -22,18 +36,21 @@
       grid.innerHTML = '<p class="empty-state">As próximas cestas aparecerão aqui.</p>';
       return;
     }
+
     grid.innerHTML = products.map((product, index) => {
-      const hasImage = Boolean(product.image && product.image.trim());
+      const imagePath = validImagePath(product?.image);
+      const hasImage = Boolean(imagePath);
+      const name = product?.name || `Cesta ${String(index + 1).padStart(2, "0")}`;
+      const description = product?.description || "Consulte os detalhes com a Mannas.";
       const imageMarkup = hasImage
-        ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.label || product.name)}" loading="lazy" decoding="async">`
-        : `<div class="product-placeholder" role="img" aria-label="Espaço reservado para a foto ${index + 1}"><span class="placeholder-camera" aria-hidden="true">＋</span><strong>Adicione a foto da cesta</strong><small>assets/cestas/cesta-${String(index + 1).padStart(2, "0")}.jpg</small></div>`;
-      const name = product.name || `Cesta ${String(index + 1).padStart(2, "0")}`;
-      const description = product.description || "Consulte os detalhes com a Mannas.";
+        ? `<img src="${escapeHTML(imagePath)}" alt="${escapeHTML(product.label || name)}" loading="lazy" decoding="async">`
+        : placeholderMarkup(index);
+
       return `
         <article class="product-card${hasImage ? " has-image" : " is-placeholder"}">
           <div class="product-image">
             ${imageMarkup}
-            <span class="product-tag">${escapeHTML(product.label || "Mannas Cestas")}</span>
+            <span class="product-tag">${escapeHTML(product?.label || "Mannas Cestas")}</span>
           </div>
           <div class="product-info">
             <h3>${escapeHTML(name)}</h3>
@@ -42,6 +59,25 @@
           </div>
         </article>`;
     }).join("");
+
+    grid.querySelectorAll(".product-image img").forEach((image) => {
+      image.addEventListener("error", () => {
+        const card = image.closest(".product-card");
+        const wrapper = image.closest(".product-image");
+        if (!card || !wrapper || card.classList.contains("is-placeholder")) return;
+        const index = Array.from(grid.querySelectorAll(".product-card")).indexOf(card);
+        wrapper.innerHTML = placeholderMarkup(Math.max(index, 0), "Foto não encontrada. Confira o arquivo.");
+        card.classList.remove("has-image");
+        card.classList.add("is-placeholder");
+        const link = card.querySelector(".product-link");
+        if (link) {
+          const hint = document.createElement("span");
+          hint.className = "product-edit-hint";
+          hint.textContent = "Atualize o caminho da foto em products.js";
+          link.replaceWith(hint);
+        }
+      }, { once: true });
+    });
   }
 
   if (menuButton && nav) {
