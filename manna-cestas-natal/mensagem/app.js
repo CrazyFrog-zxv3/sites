@@ -1,39 +1,5 @@
 (() => {
-  const token = location.pathname.match(/^\/mensagem\/([a-f0-9]{64})\/?$/)?.[1];
-  const openButton = document.querySelector('#open-message');
-  const intro = document.querySelector('#intro');
-  const content = document.querySelector('#message-content');
-  const video = document.querySelector('#gift-video');
-  const title = document.querySelector('#recipient-title');
-  const note = document.querySelector('#personal-note');
-  const status = document.querySelector('#status');
-
-  if (!token) {
-    status.textContent = 'Este link não é válido.';
-    openButton.disabled = true;
-    return;
-  }
-
-  openButton.addEventListener('click', async () => {
-    openButton.disabled = true;
-    status.textContent = 'Preparando sua mensagem…';
-    try {
-      const response = await fetch(`/api/messages/${token}`, { cache: 'no-store', credentials: 'same-origin' });
-      if (!response.ok) throw new Error('Esta mensagem expirou ou não está mais disponível.');
-      const data = await response.json();
-      title.textContent = `Para ${data.displayName}`;
-      if (data.note) {
-        note.textContent = data.note;
-        note.hidden = false;
-      }
-      video.src = data.videoUrl;
-      intro.hidden = true;
-      content.hidden = false;
-      status.textContent = '';
-      content.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    } catch (error) {
-      status.textContent = error.message || 'Não foi possível abrir a mensagem.';
-      openButton.disabled = false;
-    }
-  });
+const token=location.pathname.match(/^\/mensagem\/([a-f0-9]{64})\/?$/)?.[1],button=document.querySelector('#open-message'),intro=document.querySelector('#intro'),content=document.querySelector('#message-content'),player=document.querySelector('#gift-player'),title=document.querySelector('#recipient-title'),note=document.querySelector('#personal-note'),status=document.querySelector('#status');
+if(!token){status.textContent='Este link não é válido.';button.disabled=true;return;}
+button.addEventListener('click',async()=>{button.disabled=true;status.textContent='Preparando sua mensagem…';try{const r=await fetch('/api/messages/'+token,{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error('Esta mensagem expirou ou não está mais disponível.');const d=await r.json();title.textContent='Para '+d.displayName;if(d.note){note.textContent=d.note;note.hidden=false;}player.src=d.embedUrl;intro.hidden=true;content.hidden=false;status.textContent='';content.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}catch(x){status.textContent=x.message||'Não foi possível abrir a mensagem.';button.disabled=false;}});
 })();
