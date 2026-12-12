@@ -61,7 +61,7 @@ Não há evidência suficiente para afirmar diferenciais atuais da Mannas. Inves
 
 | Dado | Estado |
 |---|---|
-| Catálogo real e fotos próprias | Seis espaços reservados implementados; fotos reais ainda não inseridas |
+| Catálogo real e fotos próprias | 14 produtos com fotos e dados recebidos no ZIP `catalogo_cestas_completo-v2.zip` em 12/12/2026; valores e disponibilidade precisam de confirmação da Mannas |
 | Nome, descrição e composição de cada cesta | UNKNOWN |
 | Preços e margem mínima | UNKNOWN |
 | Estoque/limite de encomendas | UNKNOWN |

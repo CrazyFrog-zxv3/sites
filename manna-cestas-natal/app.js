@@ -54,6 +54,7 @@
           </div>
           <div class="product-info">
             <h3>${escapeHTML(name)}</h3>
+            ${product?.price ? `<strong class="product-price">${escapeHTML(product.price)}</strong>` : ""}
             <p>${escapeHTML(description)}</p>
             ${hasImage ? `<a class="product-link" href="${escapeHTML(contactUrl({ name }))}" target="_blank" rel="noopener noreferrer">Consultar esta cesta ↗</a>` : '<span class="product-edit-hint">Espaço pronto para sua foto</span>'}
           </div>

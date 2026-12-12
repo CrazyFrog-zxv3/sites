@@ -11,7 +11,7 @@ Vitrine digital responsiva para apresentar a Mannas Cestas, mostrar fotografias 
 
 ## Arquitetura da informação
 1. Início e campanha sazonal.
-2. **Pequenos grandes momentos:** catálogo simples, sem filtros, com seis espaços iniciais para fotos reais.
+2. **Pequenos grandes momentos:** catálogo simples, sem filtros; atualmente contém 14 produtos com fotos e dados do catálogo fornecido em 12/12/2026.
 3. Nossa essência.
 4. Como pedir.
 5. Contato.
@@ -29,7 +29,7 @@ Entrada → apresentação da marca → visualização das cestas → consulta d
 ## Componentes e comportamento
 - Faixa de campanha, cabeçalho sticky e navegação.
 - Hero editorial com chamadas para a coleção.
-- Aviso explicando que os espaços do catálogo recebem fotos reais manualmente.
+- Aviso para confirmar disponibilidade, composição e valor atualizado diretamente com a Mannas.
 - Cards com foto, rótulo, nome, descrição e consulta quando a foto estiver cadastrada.
 - Menu mobile com `aria-expanded`, rótulo dinâmico e fechamento após selecionar um link.
 - Link para pular diretamente ao conteúdo.

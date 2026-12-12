@@ -25,3 +25,8 @@
 .empty-state{grid-column:1/-1;padding:28px 18px;background:var(--cream);color:var(--muted);font-size:12px;text-align:center}
 
 .contact-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.button-secondary{border:1px solid var(--pine);color:var(--pine);background:transparent}.button-secondary:hover{background:rgba(45,18,25,.06)}
+
+.product-price{display:block;margin:0 0 9px;color:var(--red);font:600 15px var(--sans);letter-spacing:.01em}
+/* Fotos verticais do catálogo: preservar o enquadramento e os preços impressos. */
+.product-image{height:auto;aspect-ratio:4/5}
+.product-image img{object-fit:contain;background:var(--cream)}

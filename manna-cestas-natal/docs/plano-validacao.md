@@ -41,3 +41,21 @@ O código pode ser revisado como uma vitrine estática, mas não deve ser anunci
 - Teste de robustez: caminho de imagem com protocolo inválido não foi renderizado; imagem local inexistente acionou fallback visual.
 - O destino do Instagram, o destino do botão flutuante de WhatsApp, auditoria WCAG, teclado completo e performance de rede não foram testados nesta rodada.
 - A validação foi feita em Chromium no ambiente de teste; ainda não equivale a teste em aparelho físico nem a publicação em produção.
+
+
+## Revalidação do catálogo — 12/12/2026
+
+Fonte: `catalogo_cestas_completo-v2.zip`, recebido na página Notion “Arquivos do meu celular”. SHA-256: `50df7bb1fa28ef72770ccda815f4ad23760adb409068f388dfe14be6af9c2228`. O ZIP continha CSV, JSON, TXT e 14 imagens JPG; inventário e CRC do ZIP foram lidos sem executar arquivos.
+
+| Requisito | Evidência | Estado |
+|---|---|---|
+| 14 produtos cadastrados | `products.js`: 14 IDs únicos, nomes, preços, descrições e caminhos | PASS |
+| 14 imagens presentes | Arquivos JPG locais em `assets/cestas/` | PASS |
+| Imagens carregam | Playwright Chromium, imagens lazy carregadas e decodificadas | PASS |
+| Responsividade | Viewports 360, 390, 768 e 1365 px; sem overflow horizontal | PASS |
+| JavaScript | Sem erros de página nos quatro viewports | PASS |
+| Contatos | WhatsApp e Instagram preservados | PASS |
+| Valores comerciais | Transcritos do ZIP; confirmação atual pela proprietária ainda necessária | PENDING |
+| Teste físico em celular | Não executado nesta revisão | NOT RUN |
+
+A revalidação substitui os seis placeholders por 14 produtos. O catálogo não possui filtros. O preço “Sacolas” é exibido como “A partir de R$ 56,00”, conforme o arquivo de origem.
