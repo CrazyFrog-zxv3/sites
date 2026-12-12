@@ -56,3 +56,15 @@ Entrada → apresentação da marca → visualização das cestas → consulta d
 
 ## Critérios de qualidade
 Validar navegação, teclado, foco, contraste, carregamento das imagens, links externos, responsividade e ausência de erros de JavaScript antes de publicar.
+
+
+## Mensagem em vídeo por QR Code — arquitetura aprovada em 12/12/2026
+
+- Canal de entrada: comprador envia o vídeo pelo WhatsApp comercial; a equipe salva o arquivo recebido e faz o cadastro na área administrativa.
+- Experiência do destinatário: cartão digital de abertura, vídeo e mensagem escrita opcional, em página mobile-first sem instalação ou cadastro.
+- Acesso: link privado por token aleatório de 256 bits. O banco guarda somente SHA-256 do token; o QR é gerado localmente no navegador, sem enviar o endereço a um gerador externo.
+- Backend proposto/implementado em código: Cloudflare Worker; metadados no D1; vídeos em bucket R2 privado, sem URL pública; limite de 50 MB; MP4, WebM e MOV; reprodução com HTTP Range.
+- Administração: chave `ADMIN_TOKEN` mantida como secret do Worker; prazo de retenção escolhido no cadastro (30, 60, 90, 180 ou 365 dias na interface); revogação manual e limpeza automática diária via Cron Trigger após configuração no provedor.
+- Privacidade: páginas e respostas de vídeo com `noindex`, `no-store` e `no-referrer`; sem analytics; qualquer pessoa que possua o link/QR consegue assistir, portanto o link pode ser encaminhado. Não é autenticação da identidade do destinatário.
+- Limite de estado: código e testes locais implementados; D1, R2, secrets, Cron Trigger e deploy ainda não configurados. O recurso não está operacional em produção até concluir essa integração.
+- Antes de produção: definir aviso de privacidade/consentimento, confirmar a conta e orçamento Cloudflare, configurar os bindings isolados da DJPL e testar o fluxo completo em aparelhos reais.

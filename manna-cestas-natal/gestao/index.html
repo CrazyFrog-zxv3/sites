@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#4b2028">
+  <title>Gestão de mensagens | Mannas Cestas</title>
+  <link rel="stylesheet" href="/gestao/style.css">
+  <script src="/assets/js/qrcode.min.js" defer></script>
+  <script src="/gestao/app.js" defer></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header><p class="brand">MANNAS CESTAS</p><h1>Mensagens que <em>acompanham.</em></h1><p>Receba o vídeo pelo WhatsApp, salve-o no aparelho e cadastre-o aqui para gerar um QR Code individual.</p></header>
+    <section class="panel">
+      <h2>Acesso da equipe</h2>
+      <label for="admin-token">Chave administrativa</label>
+      <input id="admin-token" type="password" autocomplete="off" placeholder="Cole a chave de acesso">
+      <p class="hint">A chave não é salva. Ela permanece apenas nesta tela enquanto estiver aberta.</p>
+    </section>
+    <section class="panel">
+      <h2>Criar mensagem privada</h2>
+      <form id="message-form">
+        <label for="recipient">Nome de quem vai receber</label>
+        <input id="recipient" name="displayName" maxlength="80" required placeholder="Ex.: Maria">
+        <label for="note">Mensagem escrita (opcional)</label>
+        <textarea id="note" name="note" maxlength="500" rows="3" placeholder="Uma frase carinhosa para acompanhar o vídeo"></textarea>
+        <label for="video">Vídeo recebido pelo WhatsApp</label>
+        <input id="video" name="video" type="file" accept="video/mp4,video/webm,video/quicktime" required>
+        <p class="hint">MP4, WebM ou MOV. Limite de 50 MB.</p>
+        <label for="retention">Manter o vídeo por</label>
+        <select id="retention" name="retentionDays" required>
+          <option value="" selected disabled>Escolha o prazo</option>
+          <option value="30">30 dias</option><option value="60">60 dias</option><option value="90">90 dias</option><option value="180">180 dias</option><option value="365">365 dias</option>
+        </select>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Confirmo que o vídeo foi enviado para esta finalidade e que tenho autorização para compartilhá-lo com a pessoa presenteada.</span></label>
+        <button class="primary" type="submit">Criar página e QR Code</button>
+      </form>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel result" id="result" hidden>
+      <h2>Cartão pronto</h2>
+      <p>Imprima este QR Code e coloque-o junto à cesta. O destinatário pode escanear com a câmera do celular.</p>
+      <div class="qr-frame"><canvas id="qr-canvas" width="280" height="280"></canvas></div>
+      <p class="link-label">Link privado</p><a id="message-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <div class="actions"><button type="button" id="copy-link">Copiar link</button><button type="button" id="download-qr">Baixar QR Code</button></div>
+      <p class="expiry" id="expiry"></p>
+      <button type="button" class="danger" id="revoke-message">Revogar link e apagar vídeo</button>
+    </section>
+    <section class="panel cleanup-panel">
+      <h2>Privacidade e limpeza</h2>
+      <p>Links são secretos, não exigem cadastro do destinatário e podem ser encaminhados por quem os possui. Vídeos expiram conforme o prazo escolhido. A limpeza remove arquivos vencidos.</p>
+      <button type="button" id="cleanup">Remover mensagens expiradas</button>
+    </section>
+    <footer>Área administrativa privada · Mannas Cestas</footer>
+  </main>
+</body>
+</html>
