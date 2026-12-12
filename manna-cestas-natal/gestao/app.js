@@ -1,102 +1,13 @@
 (() => {
-  const tokenInput = document.querySelector('#admin-token');
-  const form = document.querySelector('#message-form');
-  const feedback = document.querySelector('#feedback');
-  const result = document.querySelector('#result');
-  const link = document.querySelector('#message-link');
-  const canvas = document.querySelector('#qr-canvas');
-  const expiry = document.querySelector('#expiry');
-  let createdMessageId = null;
-
-  const authHeaders = () => ({ Authorization: `Bearer ${tokenInput.value.trim()}` });
-  const setFeedback = (message, error = false) => {
-    feedback.textContent = message;
-    feedback.classList.toggle('error', error);
-  };
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    result.hidden = true;
-    const file = form.elements.video.files[0];
-    if (!file || file.size > 50 * 1024 * 1024) {
-      setFeedback('Selecione um vídeo de até 50 MB.', true);
-      return;
-    }
-    if (!tokenInput.value.trim()) {
-      setFeedback('Informe a chave administrativa.', true);
-      tokenInput.focus();
-      return;
-    }
-    const button = form.querySelector('button[type="submit"]');
-    button.disabled = true;
-    setFeedback('Enviando o vídeo e preparando o QR Code…');
-    try {
-      const response = await fetch('/api/admin/messages', { method: 'POST', headers: authHeaders(), body: new FormData(form) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Não foi possível criar a mensagem.');
-      if (!window.QRCode) throw new Error('O gerador de QR Code não carregou. Recarregue a página e tente novamente.');
-      createdMessageId = data.id;
-      link.href = data.url;
-      link.textContent = data.url;
-      await QRCode.toCanvas(canvas, data.url, { width: 280, margin: 2, errorCorrectionLevel: 'H', color: { dark: '#2d1219', light: '#ffffff' } });
-      expiry.textContent = `Disponível até ${new Date(data.expiresAt).toLocaleString('pt-BR')}.`;
-      result.hidden = false;
-      setFeedback('Mensagem criada. Imprima o QR Code e associe-o somente à cesta correta.');
-      form.reset();
-    } catch (error) {
-      setFeedback(error.message || 'Falha ao criar a mensagem.', true);
-    } finally {
-      button.disabled = false;
-    }
-  });
-
-  document.querySelector('#copy-link').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(link.href);
-      setFeedback('Link privado copiado.');
-    } catch {
-      setFeedback('Não foi possível copiar automaticamente. Selecione o link acima.', true);
-    }
-  });
-
-  document.querySelector('#download-qr').addEventListener('click', () => {
-    const anchor = document.createElement('a');
-    anchor.download = 'mannas-mensagem-qr.png';
-    anchor.href = canvas.toDataURL('image/png');
-    anchor.click();
-  });
-
-  document.querySelector('#revoke-message').addEventListener('click', async () => {
-    if (!createdMessageId || !window.confirm('Revogar o link e apagar permanentemente este vídeo?')) return;
-    try {
-      const response = await fetch(`/api/admin/messages/${createdMessageId}`, { method: 'DELETE', headers: authHeaders() });
-      const data = await response.json();
-      if (!response.ok || !data.removed) throw new Error(data.error || 'Não foi possível revogar a mensagem.');
-      createdMessageId = null;
-      result.hidden = true;
-      setFeedback('Mensagem revogada e vídeo apagado.');
-    } catch (error) {
-      setFeedback(error.message || 'Falha ao revogar a mensagem.', true);
-    }
-  });
-
-  document.querySelector('#cleanup').addEventListener('click', async () => {
-    if (!tokenInput.value.trim()) {
-      setFeedback('Informe a chave administrativa.', true);
-      tokenInput.focus();
-      return;
-    }
-    const button = document.querySelector('#cleanup');
-    button.disabled = true;
-    try {
-      const response = await fetch('/api/admin/cleanup', { method: 'POST', headers: authHeaders() });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Falha na limpeza.');
-      setFeedback(`${data.removed} mensagem(ns) expirada(s) removida(s).`);
-    } catch (error) {
-      setFeedback(error.message || 'Falha na limpeza.', true);
-    } finally {
-      button.disabled = false;
-    }
-  });
+const token=document.querySelector('#admin-token'),form=document.querySelector('#message-form'),feedback=document.querySelector('#feedback'),result=document.querySelector('#result'),link=document.querySelector('#message-link'),canvas=document.querySelector('#qr-canvas'),expiry=document.querySelector('#expiry');let messageId=null;
+const auth=()=>({Authorization:'Bearer '+token.value.trim()});
+const say=(s,bad=false)=>{feedback.textContent=s;feedback.classList.toggle('error',bad);};
+form.addEventListener('submit',async e=>{e.preventDefault();result.hidden=true;if(!token.value.trim()){say('Informe a chave administrativa.',true);token.focus();return;}
+const body={displayName:form.elements.displayName.value,note:form.elements.note.value,youtubeUrl:form.elements.youtubeUrl.value.trim(),consent:form.elements.consent.checked};
+const button=form.querySelector('[type=submit]');button.disabled=true;say('Validando o vídeo no canal oficial…');
+try{const r=await fetch('/api/admin/messages',{method:'POST',headers:{...auth(),'Content-Type':'application/json'},body:JSON.stringify(body)}),d=await r.json();if(!r.ok)throw Error(d.error||'Falha ao cadastrar.');if(!window.QRCode)throw Error('Gerador de QR Code indisponível.');messageId=d.id;link.href=d.url;link.textContent=d.url;await QRCode.toCanvas(canvas,d.url,{width:280,margin:2,errorCorrectionLevel:'H',color:{dark:'#2d1219',light:'#fff'}});expiry.textContent='Acesso e exclusão programados para '+new Date(d.expiresAt).toLocaleString('pt-BR')+'.';result.hidden=false;form.reset();say('Cartão criado. Baixe e imprima o QR Code.');}catch(x){say(x.message||'Falha ao criar cartão.',true);}finally{button.disabled=false;}});
+document.querySelector('#copy-link').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(link.href);say('Link copiado.');}catch{say('Não foi possível copiar automaticamente.',true);}});
+document.querySelector('#download-qr').addEventListener('click',()=>{const a=document.createElement('a');a.download='mannas-mensagem-qr.png';a.href=canvas.toDataURL('image/png');a.click();});
+document.querySelector('#revoke-message').addEventListener('click',async()=>{if(!messageId||!confirm('Revogar o QR e solicitar a exclusão do vídeo no canal?'))return;try{const r=await fetch('/api/admin/messages/'+messageId,{method:'DELETE',headers:auth()}),d=await r.json();if(!r.ok||!d.removed)throw Error(d.error||'Falha ao revogar.');messageId=null;result.hidden=true;say(d.youtubeDeleted?'Link revogado e vídeo excluído do YouTube.':'Link revogado. Exclusão do YouTube pendente, será tentada novamente.');}catch(x){say(x.message,true);}});
+document.querySelector('#cleanup').addEventListener('click',async()=>{if(!token.value.trim()){say('Informe a chave administrativa.',true);return;}const b=document.querySelector('#cleanup');b.disabled=true;try{const r=await fetch('/api/admin/cleanup',{method:'POST',headers:auth()}),d=await r.json();if(!r.ok)throw Error(d.error||'Falha na limpeza.');say(d.removed+' vídeo(s) excluído(s); '+d.pending+' pendência(s).');}catch(x){say(x.message,true);}finally{b.disabled=false;}});
 })();
