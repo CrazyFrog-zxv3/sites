@@ -1,0 +1,16 @@
+name = "mannas-cestas-video"
+main = "worker/index.js"
+compatibility_date = "2026-12-12"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/mensagem/*", "/gestao/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mannas-cestas-video"
+database_id = "bc2cafd9-b746-4b12-805c-dd93de019833"
+
+[triggers]
+crons = ["0 3 * * *"]
