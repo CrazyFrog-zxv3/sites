@@ -4,7 +4,7 @@
   const grid = document.querySelector("#product-grid");
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#main-nav");
-  const christmasPromoIds = new Set(["67117", "67119", "67120", "67121", "67122"]);
+  const christmasPromoIds = new Set(["67117", "67119", "67120"]);
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -27,9 +27,11 @@
 
   function contactUrl(product) {
     if (product?.name) {
-      return whatsappUrl(`Olá! Encontrei a Mannas Cestas pelo site e gostaria de consultar a disponibilidade e os detalhes de: ${product.name}. Também quero confirmar se a promoção de Natal se aplica a este pedido.`);
+      const isChristmasBasket = christmasPromoIds.has(String(product.id || ""));
+      const message = `Olá! Encontrei a Mannas Cestas pelo site e gostaria de consultar a disponibilidade e os detalhes de: ${product.name}.${isChristmasBasket ? " Também gostaria de confirmar as condições da promoção de Natal para esta cesta." : ""}`;
+      return whatsappUrl(message);
     }
-    return whatsappUrl("Olá! Encontrei a Mannas Cestas pelo site e gostaria de conhecer o catálogo e consultar a promoção de Natal. Pode me ajudar?");
+    return whatsappUrl("Olá! Encontrei a Mannas Cestas pelo site e gostaria de conhecer o catálogo e consultar a promoção das cestas de Natal. Pode me ajudar?");
   }
 
   function placeholderMarkup(index, message = "Adicione a foto da cesta") {
@@ -64,7 +66,7 @@
             <h3>${escapeHTML(name)}</h3>
             ${product?.price ? `<strong class="product-price">${escapeHTML(product.price)}</strong>` : ""}
             <p>${escapeHTML(description)}</p>
-            ${hasImage ? `<a class="product-link" href="${escapeHTML(contactUrl({ name }))}" target="_blank" rel="noopener noreferrer">Consultar esta cesta ↗</a>` : '<span class="product-edit-hint">Espaço pronto para sua foto</span>'}
+            ${hasImage ? `<a class="product-link" href="${escapeHTML(contactUrl({ id: product?.id, name }))}" target="_blank" rel="noopener noreferrer">Consultar esta opção ↗</a>` : '<span class="product-edit-hint">Espaço pronto para sua foto</span>'}
           </div>
         </article>`;
     }).join("");
