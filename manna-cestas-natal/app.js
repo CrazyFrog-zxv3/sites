@@ -4,6 +4,7 @@
   const grid = document.querySelector("#product-grid");
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#main-nav");
+  const christmasPromoIds = new Set(["67117", "67119", "67120", "67121", "67122"]);
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -19,11 +20,16 @@
     }
   }
 
+  function whatsappUrl(message) {
+    const number = String(config.whatsappNumber || "5512988326247").replace(/\D/g, "");
+    return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  }
+
   function contactUrl(product) {
-    const message = `Olá! Encontrei a Mannas Cestas pelo site e gostaria de consultar sobre: ${product.name}.`;
-    const number = String(config.whatsappNumber || "").replace(/\D/g, "");
-    if (number.length >= 12) return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-    return config.instagramUrl || "https://www.instagram.com/";
+    if (product?.name) {
+      return whatsappUrl(`Olá! Encontrei a Mannas Cestas pelo site e gostaria de consultar a disponibilidade e os detalhes de: ${product.name}. Também quero confirmar se a promoção de Natal se aplica a este pedido.`);
+    }
+    return whatsappUrl("Olá! Encontrei a Mannas Cestas pelo site e gostaria de conhecer o catálogo e consultar a promoção de Natal. Pode me ajudar?");
   }
 
   function placeholderMarkup(index, message = "Adicione a foto da cesta") {
@@ -42,6 +48,7 @@
       const hasImage = Boolean(imagePath);
       const name = product?.name || `Cesta ${String(index + 1).padStart(2, "0")}`;
       const description = product?.description || "Consulte os detalhes com a Mannas.";
+      const promoEligible = christmasPromoIds.has(String(product?.id || ""));
       const imageMarkup = hasImage
         ? `<img src="${escapeHTML(imagePath)}" alt="${escapeHTML(product.label || name)}" loading="lazy" decoding="async">`
         : placeholderMarkup(index);
@@ -51,6 +58,7 @@
           <div class="product-image">
             ${imageMarkup}
             <span class="product-tag">${escapeHTML(product?.label || "Mannas Cestas")}</span>
+            ${promoEligible ? '<span class="product-promo-tag">Promoção de Natal</span>' : ""}
           </div>
           <div class="product-info">
             <h3>${escapeHTML(name)}</h3>
@@ -80,6 +88,10 @@
       }, { once: true });
     });
   }
+
+  document.querySelectorAll(".whatsapp-link").forEach((link) => {
+    link.href = contactUrl();
+  });
 
   if (menuButton && nav) {
     menuButton.addEventListener("click", () => {

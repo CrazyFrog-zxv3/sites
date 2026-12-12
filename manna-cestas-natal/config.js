@@ -3,7 +3,7 @@ window.MANNA_CONFIG = {
   brandName: "Mannas Cestas",
   instagramHandle: "@mannas_cestas",
   instagramUrl: "https://www.instagram.com/mannas_cestas/",
-  whatsappNumber: "", // Formato internacional, somente números. Ex.: 5512999999999
+  whatsappNumber: "5512988326247",
   city: "São José dos Campos",
   state: "SP",
   campaign: "Natal 2026"
