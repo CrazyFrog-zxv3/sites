@@ -66,6 +66,7 @@
             <h3>${escapeHTML(name)}</h3>
             ${product?.price ? `<strong class="product-price">${escapeHTML(product.price)}</strong>` : ""}
             <p>${escapeHTML(description)}</p>
+            ${Array.isArray(product?.contents) && product.contents.length ? `<details class="product-contents"><summary>Ver o que vem nesta cesta</summary><ul>${product.contents.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul><p class="contents-note">A composição pode variar conforme disponibilidade. Confirme antes de fechar o pedido.</p></details>` : `<a class="product-link contents-contact" href="${escapeHTML(whatsappUrl(`Olá! Gostaria de consultar a composição atual de: ${name}.`))}" target="_blank" rel="noopener noreferrer">Consultar composição ↗</a>`}
             ${hasImage ? `<a class="product-link" href="${escapeHTML(contactUrl({ id: product?.id, name }))}" target="_blank" rel="noopener noreferrer">Consultar esta opção ↗</a>` : '<span class="product-edit-hint">Espaço pronto para sua foto</span>'}
           </div>
         </article>`;
