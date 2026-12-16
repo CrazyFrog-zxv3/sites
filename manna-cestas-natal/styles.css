@@ -34,3 +34,5 @@
 .promo-footnote{font-size:9px;line-height:1.6;color:#d7c9b9;margin:18px auto 0;max-width:620px}
 .product-promo-tag{position:absolute;right:12px;top:12px;background:var(--red);color:#fff;padding:7px 9px;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:680px){.christmas-promo{padding:22px 16px}.promo-rates{grid-template-columns:1fr}.promo-rates strong{font-size:26px}}
+
+.product-contents{margin:0 0 15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}.product-contents summary{cursor:pointer;list-style:none;font-size:11px;font-weight:700;color:var(--pine);padding:4px 0}.product-contents summary::-webkit-details-marker{display:none}.product-contents summary:after{content:"＋";float:right;color:var(--red)}.product-contents[open] summary:after{content:"−"}.product-contents ul{margin:10px 0 8px;padding-left:18px;color:var(--muted);font-size:11px;line-height:1.8}.product-contents li{padding:1px 0}.contents-note{font-size:9px!important;line-height:1.6!important;margin:8px 0 2px!important;color:#89877e!important}.contents-contact{display:inline-block;margin:0 0 14px}

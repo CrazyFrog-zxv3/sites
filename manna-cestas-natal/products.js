@@ -1,21 +1,28 @@
-/*
- * Catálogo Mannas Cestas recebido em 12/12/2026.
- * Fotos, nomes, valores e descrições vieram do ZIP catalogo_cestas_completo-v2.zip.
- * Confirmar disponibilidade, composição e valor atualizado diretamente com a Mannas.
- */
+/* Catalogo Mannas Cestas. Composicoes transcritas das listas manuscritas enviadas. */
 window.MANNA_PRODUCTS = [
-  { id: "67109", name: "Presentinho", label: "Cesta", price: "R$ 98,00", description: "Uma cestinha delicada, com laço e chocolates variados. Uma opção simples para presentear.", image: "assets/cestas/67109.jpg" },
-  { id: "67110", name: "Cesta Com Amor", label: "Cesta", price: "R$ 125,00", description: "Uma cesta feita para demonstrar carinho, com chocolates, bombons e um detalhe especial em formato de coração.", image: "assets/cestas/67110.jpg" },
-  { id: "67111", name: "Cesta de Guloseimas", label: "Cesta", price: "R$ 78,00", description: "Para quem gosta de beliscar: uma seleção de chocolates, biscoitos, salgadinhos e outras guloseimas.", image: "assets/cestas/67111.jpg" },
-  { id: "67113", name: "Sacolas", label: "Sacola", price: "A partir de R$ 56,00", description: "Sacolas para presentear, com laços em cores variadas e alguns itens para acompanhar.", image: "assets/cestas/67113.jpg" },
-  { id: "67114", name: "Cesta Café com Charme", label: "Cesta", price: "R$ 179,00", description: "Uma cesta caprichada para um café da manhã especial, com biscoitos, pão de mel e outros acompanhamentos.", image: "assets/cestas/67114.jpg" },
-  { id: "67115", name: "Cesta Café Premium", label: "Cesta", price: "R$ 246,00", description: "Uma opção completa para começar o dia: café, pães, biscoitos, frios, frutas e outros itens.", image: "assets/cestas/67115.jpg" },
-  { id: "67116", name: "Caixa Envelope Romântica", label: "Caixa", price: "R$ 115,00", description: "Uma caixa delicada com caneca, flores e chocolates. Um presente especial para alguém querido.", image: "assets/cestas/67116.jpg" },
-  { id: "67117", name: "Natal", label: "Cesta", price: "R$ 245,00", description: "Uma cesta natalina com panettone, biscoitos, chocolates e uma embalagem caprichada para presentear.", image: "assets/cestas/67117.jpg" },
-  { id: "67118", name: "Cesta Romântica", label: "Cesta", price: "R$ 170,00", description: "Uma cesta romântica com chocolates, Nutella e detalhes em formato de coração.", image: "assets/cestas/67118.jpg" },
-  { id: "67119", name: "Cesta de Natal Clássico", label: "Cesta", price: "R$ 158,00", description: "Uma opção de Natal com panettone, suco de uva, caneca temática, chocolates e outros petiscos.", image: "assets/cestas/67119.jpg" },
-  { id: "67120", name: "Cesta de Natal com Carinho", label: "Cesta", price: "R$ 240,00", description: "Uma cesta especial de Natal, com panettone, espumante, caneca temática, chocolates e snacks.", image: "assets/cestas/67120.jpg" },
-  { id: "67121", name: "Natal Sacola", label: "Sacola", price: "R$ 99,00", description: "Uma sacola de Natal com panettone, chocolates e algumas guloseimas.", image: "assets/cestas/67121.jpg" },
-  { id: "67122", name: "Natal na Sacola", label: "Sacola", price: "R$ 80,00", description: "Uma lembrança de Natal em uma sacola decorada, com cookies e chocolates.", image: "assets/cestas/67122.jpg" },
-  { id: "67123", name: "Cesta com Ursinho", label: "Cesta", price: "R$ 145,00", description: "Uma cesta fofa com ursinho de pelúcia, caneca, flor e chocolates.", image: "assets/cestas/67123.jpg" }
+{id:"67109",name:"Presentinho",label:"Cesta",price:"R$ 98,00",description:"Uma cestinha delicada, com laço e chocolates variados.",image:"assets/cestas/67109.jpg"},
+{id:"67110",name:"Cesta Com Amor",label:"Cesta",price:"R$ 125,00",description:"Cesta com chocolates, bombons e detalhe em formato de coração.",image:"assets/cestas/67110.jpg"},
+{id:"67111",name:"Cesta de Guloseimas",label:"Cesta",price:"R$ 78,00",description:"Seleção de chocolates, biscoitos, salgadinhos e guloseimas.",image:"assets/cestas/67111.jpg",contents:["Mini Oreo 35 g","Biscoito Maizena Renata 11 g","Biscoito Cream Cracker Bauducco 10 g","Biscoito Teens chocolate 30 g","Pão de mel Bauducco 30 g","Cookies Marilan 40 g","Barrinha Bauducco 25 g","Salgadinho Sol 50 g","Bombom Lacta","Suco Del Valle 200 ml"]},
+{id:"67113",name:"Sacolas",label:"Sacola",price:"A partir de R$ 56,00",description:"Sacolas para presentear, com laços em cores variadas.",image:"assets/cestas/67113.jpg"},
+{id:"67114",name:"Cesta Café com Charme",label:"Cesta",price:"R$ 179,00",description:"Cesta para café da manhã especial.",image:"assets/cestas/67114.jpg"},
+{id:"67115",name:"Cesta Café Premium",label:"Cesta",price:"R$ 246,00",description:"Opção completa para começar o dia.",image:"assets/cestas/67115.jpg"},
+{id:"67116",name:"Caixa Envelope Romântica",label:"Caixa",price:"R$ 115,00",description:"Caixa delicada com caneca, flores e chocolates.",image:"assets/cestas/67116.jpg"},
+{id:"67117",name:"Natal",label:"Cesta",price:"R$ 245,00",description:"Cesta natalina com panettone, biscoitos e chocolates.",image:"assets/cestas/67117.jpg"},
+{id:"67118",name:"Cesta Romântica",label:"Cesta",price:"R$ 170,00",description:"Cesta romântica com chocolates e detalhes em coração.",image:"assets/cestas/67118.jpg"},
+{id:"67119",name:"Cesta de Natal Clássico",label:"Cesta",price:"R$ 158,00",description:"Cesta natalina com panettone, suco, caneca e petiscos.",image:"assets/cestas/67119.jpg",contents:["Torrada Bauducco 142 g","Panettone LaDioxe 300 g","Sequilhos 80 g","Quinhões Elma Chips 65 g","Nutella 140 g","Suco Panizzon 100% uva 300 ml","2 bombons","Barrinha de banana Supino 24 g","Caneca de cerâmica Papai Noel","Sachê de cappuccino","Cookies de Natal"]},
+{id:"67120",name:"Cesta de Natal com Carinho",label:"Cesta",price:"R$ 240,00",description:"Cesta especial de Natal com panettone e itens para presentear.",image:"assets/cestas/67120.jpg",contents:["Salgadinho Levinho 50 g","Panettone Pullman 400 g","Sequilhos","Água de coco 200 ml","Mini espumante Brut 187 ml","Suco Panizzon 100% uva 350 ml","KitKat","Torrone","2 sachês de geleia","Caneca de porcelana Papai Noel","Goiabinha"]},
+{id:"67121",name:"Natal Sacola",label:"Sacola",price:"R$ 99,00",description:"Sacola de Natal com panettone, chocolates e guloseimas.",image:"assets/cestas/67121.jpg"},
+{id:"67122",name:"Natal na Sacola",label:"Sacola",price:"R$ 80,00",description:"Lembrança de Natal em sacola decorada.",image:"assets/cestas/67122.jpg"},
+{id:"67123",name:"Cesta com Ursinho",label:"Cesta",price:"R$ 145,00",description:"Cesta com ursinho de pelúcia, caneca, flor e chocolates.",image:"assets/cestas/67123.jpg"},
+{id:"69542",name:"Cesta de Natal",label:"Cesta",price:"R$ 82,00",description:"Cesta natalina com seleção de produtos para presentear.",image:"assets/cestas/69542.jpg",contents:["Caixa de bombons Lacta 220 g","Bolo Kim 250 g","Torrada Equilibri 40 g","Pão de mel chocolate ao leite 38 g","Biscoito recheado Bauducco 140 g","Barrinha Bauducco 25 g","Suco Del Valle 200 ml"]},
+{id:"69543",name:"Cesta de Natal",label:"Cesta",price:"R$ 76,00",description:"Cesta natalina com panettone, doces e petiscos.",image:"assets/cestas/69543.jpg",contents:["Panettone LaDioxe 300 g","Biscoito recheado Visconti 73 g","Pão de mel com chocolate 38 g","Cookies Marilan 40 g","Biscoito salgado Leviníssimo 30 g","Pipoca caramelizada 45 g","Suco de uva Maguary 200 ml","Bolinho de chocolate Teens 30 g","Nescau 200 ml"]},
+{id:"69544",name:"Cesta Natalina",label:"Cesta",price:"R$ 65,00",description:"Opção natalina compacta com panettone e acompanhamentos.",image:"assets/cestas/69544.jpg",contents:["Panettone Panco 80 g","Pão de mel 38 g","Torrone 45 g","Bolinho Bauducco 27 g","Barrinha Bauducco 25 g","Wafer Panco 112 g","Torrada Bauducco 15 g","Biscoito aperitivo","Suco de uva Del Valle 200 ml"]},
+{id:"69545",name:"Cesta Especial",label:"Cesta",price:"R$ 62,00",description:"Cesta com bolo, biscoitos, pão de mel e suco.",image:"assets/cestas/69545.jpg",contents:["Bolo Kim mesclado 250 g","Biscoito salgado Sol 80 g","Pão de mel Bauducco 30 g","Torrada Magic Toast chocolate 11 g","Cookies Marilan 40 g","Bolinho Bauducco 27 g","Suco de uva Del Valle 200 ml","Biscoito recheado Bauducco 73 g","Barrinha Bauducco 25 g","Biscoito Pit Stop 27 g"]},
+{id:"69546",name:"Kit Melissa",label:"Kit de autocuidado",price:"R$ 160,00",description:"Kit de autocuidado com itens de perfumaria.",image:"assets/cestas/69546.jpg"},
+{id:"69547",name:"Kit Natura Ekos",label:"Kit de autocuidado",price:"R$ 29,90",description:"Kit presenteável com produtos Natura Ekos.",image:"assets/cestas/69547.jpg"},
+{id:"69548",name:"Kit Nelo Puro Leite e Natura Tododia",label:"Kit de autocuidado",price:"R$ 49,90",description:"Kit com itens Nelo Puro Leite e Natura Tododia.",image:"assets/cestas/69548.jpg"},
+{id:"69549",name:"Kit Natura Tododia",label:"Kit de autocuidado",price:"R$ 39,90",description:"Kit presenteável com produtos Natura Tododia.",image:"assets/cestas/69549.jpg"},
+{id:"69550",name:"Kit Natura Tododia",label:"Kit de autocuidado",price:"R$ 99,90",description:"Kit presenteável com produtos Natura Tododia.",image:"assets/cestas/69550.jpg"},
+{id:"69551",name:"Kit Natura Tododia",label:"Kit de autocuidado",price:"R$ 99,90",description:"Kit presenteável com produtos Natura Tododia.",image:"assets/cestas/69551.jpg"},
+{id:"69552",name:"Kit Eudora Instance",label:"Kit de autocuidado",price:"R$ 39,90",description:"Kit presenteável com produtos Eudora Instance.",image:"assets/cestas/69552.jpg"}
 ];
