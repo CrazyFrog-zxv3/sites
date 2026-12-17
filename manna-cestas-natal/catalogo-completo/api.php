@@ -12,7 +12,7 @@ $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
 session_name('mannas_catalog_session');
 session_set_cookie_params([
     'lifetime' => 0,
-    'path' => '/manna-cestas-natal/catalogo-completo/',
+    'path' => rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/'))), '/') . '/',
     'secure' => $isHttps,
     'httponly' => true,
     'samesite' => 'Strict',
