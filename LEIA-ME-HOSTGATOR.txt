@@ -1,0 +1,23 @@
+MANNAS CESTAS | PACOTE HOSTGATOR
+
+1. Extraia este ZIP no computador.
+2. Envie TODO o conteúdo desta pasta para public_html da HostGator, mantendo as pastas.
+3. Aponte o domínio para essa pasta e confirme que o PHP 8.1+ está habilitado.
+4. Abra catalogo-completo/config.example.php e copie para catalogo-completo/config.local.php no servidor.
+5. No Terminal do cPanel, gere o hash da senha:
+   php -r "echo password_hash('SUA_SENHA_FORTE', PASSWORD_DEFAULT), PHP_EOL;"
+6. Cole o hash em admin_password_hash dentro de config.local.php. Nunca publique esse arquivo.
+7. A pasta de dados padrão é catalogo-completo/_private e já possui bloqueio Apache. Se possível, configure data_dir para um diretório privado fora de public_html.
+8. Acesse https://SEU-DOMINIO/catalogo-completo/ para editar nomes e salvar no servidor.
+
+O que funciona neste pacote:
+- Vitrine do catálogo e imagens.
+- Painel catalogo-completo com login PHP para editar e sincronizar nomes dos produtos.
+- Arquivos de QR Code, painel gestao e página mensagem são preservados, mas dependem do Worker Cloudflare e não funcionarão até a implantação desse backend.
+
+Importante:
+- Este ZIP não publica o site. É necessário enviar os arquivos à HostGator.
+- Não substitua arquivos já existentes sem manter uma cópia de segurança.
+- O backend PHP não substitui o Worker/D1 do sistema de vídeo por QR Code.
+- A configuração config.local.php deve existir apenas no servidor e nunca no GitHub.
+- Preços, composição e disponibilidade devem ser confirmados pela proprietária antes de aceitar pedidos.
