@@ -1,6 +1,14 @@
 (() => {
   const config = window.MANNA_CONFIG || {};
   const products = Array.isArray(window.MANNA_PRODUCTS) ? window.MANNA_PRODUCTS : [];
+  try {
+    const overrides = JSON.parse(localStorage.getItem("mannas_catalog_name_overrides_v1") || "{}");
+    products.forEach(product => {
+      if (overrides && typeof overrides[product.id] === "string" && overrides[product.id].trim()) {
+        product.name = overrides[product.id].trim();
+      }
+    });
+  } catch { /* Mantém o catálogo original se o armazenamento local estiver indisponível. */ }
   const grid = document.querySelector("#product-grid");
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#main-nav");
