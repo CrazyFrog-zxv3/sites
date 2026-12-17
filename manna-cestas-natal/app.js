@@ -1,14 +1,6 @@
 (() => {
   const config = window.MANNA_CONFIG || {};
   const products = Array.isArray(window.MANNA_PRODUCTS) ? window.MANNA_PRODUCTS : [];
-  try {
-    const overrides = JSON.parse(localStorage.getItem("mannas_catalog_name_overrides_v1") || "{}");
-    products.forEach(product => {
-      if (overrides && typeof overrides[product.id] === "string" && overrides[product.id].trim()) {
-        product.name = overrides[product.id].trim();
-      }
-    });
-  } catch { /* Mantém o catálogo original se o armazenamento local estiver indisponível. */ }
   const grid = document.querySelector("#product-grid");
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#main-nav");
@@ -101,4 +93,15 @@
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
   renderProducts();
+  fetch("./catalogo-completo/api.php?action=public", { credentials: "same-origin", cache: "no-store" })
+    .then(response => response.ok ? response.json() : null)
+    .then(data => {
+      if (!data || !data.ok || !data.names) return;
+      products.forEach(product => {
+        const name = data.names[String(product.id)];
+        if (typeof name === "string" && name.trim()) product.name = name.trim();
+      });
+      renderProducts();
+    })
+    .catch(() => { /* Mantém os nomes-base quando o PHP ainda não está instalado. */ });
 })();
